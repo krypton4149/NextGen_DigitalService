@@ -36,7 +36,7 @@ export function WorkCaseStudyView({ project }: { project: PortfolioProject }) {
 
   return (
     <div>
-      <section className="relative overflow-hidden bg-navy text-white">
+      <section className="relative overflow-hidden bg-background text-foreground">
         <div className="pointer-events-none absolute inset-0" aria-hidden>
           <div className="agency-orb agency-orb-a absolute -left-16 top-0 size-[20rem] opacity-50" />
           <div className="agency-orb agency-orb-b absolute -right-12 bottom-0 size-[18rem] opacity-40" />
@@ -44,7 +44,7 @@ export function WorkCaseStudyView({ project }: { project: PortfolioProject }) {
         <div className="site-wrap relative py-12 sm:py-16 lg:py-20">
           <Link
             href="/work"
-            className="text-[0.78rem] font-medium uppercase tracking-[0.04em] text-white/55 transition hover:text-coral"
+            className="text-[0.78rem] font-medium uppercase tracking-[0.04em] text-muted transition hover:text-foreground"
           >
             ← All clients
           </Link>
@@ -58,12 +58,12 @@ export function WorkCaseStudyView({ project }: { project: PortfolioProject }) {
               <h1 className="display-title mt-5 max-w-3xl text-[clamp(2.4rem,5vw,4rem)]">
                 {project.name}
               </h1>
-              <p className="mt-4 text-sm text-white/55">{project.industry}</p>
+              <p className="mt-4 text-sm text-muted">{project.industry}</p>
               <ul className="mt-8 flex flex-wrap gap-2">
                 {project.services.map((service) => (
                   <li
                     key={service}
-                    className="border border-white/20 bg-white/5 px-3 py-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-white/80"
+                    className="border border-black/10 bg-white px-3 py-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-foreground"
                   >
                     {service}
                   </li>
@@ -184,12 +184,12 @@ export function WorkCaseStudyView({ project }: { project: PortfolioProject }) {
         </div>
       </section>
 
-      <section className="border-b border-border bg-soft-navy text-white">
+      <section className="border-b border-border bg-white text-foreground">
         <div className="site-wrap grid sm:grid-cols-2">
           {prev ? (
             <Link
               href={`/work/${prev.slug}`}
-              className="group flex items-center gap-4 border-b border-white/10 py-8 sm:border-b-0 sm:border-r sm:pr-8"
+              className="group flex items-center gap-4 border-b border-black/10 py-8 sm:border-b-0 sm:border-r sm:pr-8"
             >
               <span
                 className={`relative size-14 shrink-0 overflow-hidden rounded-full ring-2 ring-coral/30 sm:size-16 ${logoShell(projectLogo(prev))}`}
@@ -209,10 +209,10 @@ export function WorkCaseStudyView({ project }: { project: PortfolioProject }) {
                 />
               </span>
               <span>
-                <span className="block text-[0.62rem] uppercase tracking-[0.16em] text-white/45">
+                <span className="block text-[0.62rem] uppercase tracking-[0.16em] text-muted">
                   Previous
                 </span>
-                <span className="mt-1 block font-display text-lg tracking-tight text-white transition group-hover:text-coral">
+                <span className="mt-1 block font-display text-lg tracking-tight text-foreground transition group-hover:text-black">
                   ← {prev.name}
                 </span>
               </span>
@@ -227,10 +227,10 @@ export function WorkCaseStudyView({ project }: { project: PortfolioProject }) {
               className="group flex items-center justify-end gap-4 py-8 text-right sm:pl-8"
             >
               <span>
-                <span className="block text-[0.62rem] uppercase tracking-[0.16em] text-white/45">
+                <span className="block text-[0.62rem] uppercase tracking-[0.16em] text-muted">
                   Next · {String(index + 2).padStart(2, "0")}
                 </span>
-                <span className="mt-1 block font-display text-lg tracking-tight text-white transition group-hover:text-coral">
+                <span className="mt-1 block font-display text-lg tracking-tight text-foreground transition group-hover:text-black">
                   {next.name} →
                 </span>
               </span>

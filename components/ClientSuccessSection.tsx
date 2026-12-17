@@ -81,7 +81,7 @@ export function ClientSuccessSection() {
         <ul className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {testimonials.map((t) => (
             <li key={t.name}>
-              <article className="relative flex h-full min-h-[280px] flex-col overflow-hidden rounded-2xl border border-border bg-background p-8 shadow-sm sm:min-h-[300px]">
+              <article className="glass-card backdrop-blur-xl relative flex h-full min-h-[280px] flex-col overflow-hidden p-8 sm:min-h-[300px]">
                 <Quote
                   className="pointer-events-none absolute right-4 top-4 size-16 text-accent/20"
                   strokeWidth={1.25}

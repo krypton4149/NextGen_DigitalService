@@ -8,7 +8,7 @@ import { Reveal } from "./Reveal";
 
 export function CTASection() {
   return (
-    <section className="relative overflow-hidden bg-navy text-white">
+    <section className="relative overflow-hidden bg-[#171717] text-white">
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
         <div className="agency-orb agency-orb-a absolute -left-10 top-0 size-48" />
         <div className="agency-orb agency-orb-b absolute -right-8 bottom-0 size-40" />

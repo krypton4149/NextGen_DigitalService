@@ -26,7 +26,7 @@ export function ServicesDetailBento() {
     <section className="border-t border-border bg-surface py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-6xl space-y-6 px-4 sm:px-6 lg:px-8">
         <div className="grid gap-6 md:grid-cols-12 md:items-stretch">
-          <article className="flex h-full min-h-[300px] flex-col rounded-2xl border border-border bg-surface-elevated p-8 shadow-sm md:col-span-7">
+          <article className="flex h-full min-h-[300px] flex-col glass-card backdrop-blur-xl p-8 shadow-sm md:col-span-7">
             <BrandIconGoogle />
             <h2 className="mt-6 text-xl font-bold text-foreground sm:text-2xl">
               Google Business Profile Setup
@@ -41,7 +41,7 @@ export function ServicesDetailBento() {
             </p>
           </article>
 
-          <article className="flex h-full min-h-[300px] flex-col overflow-hidden rounded-2xl border border-border bg-surface-elevated shadow-sm md:col-span-5">
+          <article className="flex h-full min-h-[300px] flex-col overflow-hidden glass-card backdrop-blur-xl shadow-sm md:col-span-5">
             <div className="relative aspect-[16/10] w-full bg-surface">
               <Image
                 src="/images/portfolio-business.jpg"
@@ -64,7 +64,7 @@ export function ServicesDetailBento() {
         </div>
 
         <div className="grid gap-6 md:grid-cols-12 md:items-stretch">
-          <article className="flex h-full min-h-[280px] flex-col rounded-2xl border border-border bg-surface-elevated p-8 shadow-sm md:col-span-7">
+          <article className="flex h-full min-h-[280px] flex-col glass-card backdrop-blur-xl p-8 shadow-sm md:col-span-7">
             <IconTile>
               <CloudCog className="size-6" strokeWidth={2} aria-hidden />
             </IconTile>
@@ -85,12 +85,12 @@ export function ServicesDetailBento() {
               <span aria-hidden>→</span>
             </Link>
           </article>
-          <article className="relative flex min-h-[280px] flex-col justify-between overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-navy to-soft-navy p-8 text-white shadow-lg shadow-navy/25 md:col-span-5">
+          <article className="glass-card backdrop-blur-xl relative flex min-h-[280px] flex-col justify-between overflow-hidden p-8 text-foreground md:col-span-5">
             <div
               className="pointer-events-none absolute -right-8 top-1/2 size-48 -translate-y-1/2 rounded-full bg-white/5 blur-2xl"
               aria-hidden
             />
-            <p className="relative text-xs font-semibold uppercase tracking-[0.2em] text-white/80">
+            <p className="relative text-xs font-semibold uppercase tracking-[0.2em] text-muted">
               Ship faster
             </p>
             <p className="relative mt-4 text-lg font-semibold leading-snug">
@@ -98,7 +98,7 @@ export function ServicesDetailBento() {
               growth.
             </p>
             <CloudCog
-              className="relative mt-8 size-16 text-white/25 sm:size-20"
+              className="relative mt-8 size-16 text-foreground/25 sm:size-20"
               strokeWidth={1.25}
               aria-hidden
             />
@@ -106,7 +106,7 @@ export function ServicesDetailBento() {
         </div>
 
         <div className="grid gap-6 md:grid-cols-12 md:items-stretch">
-          <article className="flex h-full min-h-[280px] flex-col rounded-2xl border border-border bg-surface p-8 shadow-sm md:col-span-5">
+          <article className="flex h-full min-h-[280px] flex-col glass-card backdrop-blur-xl p-8 shadow-sm md:col-span-5">
             <BrandIconGoogleSeo />
             <h2 className="mt-6 text-xl font-bold text-foreground sm:text-2xl">
               Search Engine Optimization
@@ -117,7 +117,7 @@ export function ServicesDetailBento() {
             </p>
           </article>
 
-          <article className="flex h-full min-h-[280px] flex-col overflow-hidden rounded-2xl border border-border bg-surface-elevated shadow-sm sm:flex-row md:col-span-7">
+          <article className="flex h-full min-h-[280px] flex-col overflow-hidden glass-card backdrop-blur-xl shadow-sm sm:flex-row md:col-span-7">
             <div className="flex flex-1 flex-col p-8">
               <h2 className="text-xl font-bold text-foreground sm:text-2xl">
                 Logo &amp; Banner Design
@@ -127,9 +127,9 @@ export function ServicesDetailBento() {
                 communicate professionalism, trust, and your unique value proposition.
               </p>
             </div>
-            <div className="flex min-h-[10rem] shrink-0 items-center justify-center bg-coral px-10 py-8 sm:w-[42%] sm:min-h-0 lg:w-[38%]">
+            <div className="flex min-h-[10rem] shrink-0 items-center justify-center bg-white/50 px-10 py-8 sm:w-[42%] sm:min-h-0 lg:w-[38%]">
               <Paintbrush
-                className="size-14 text-white/95 sm:size-16"
+                className="size-14 text-[#171717] sm:size-16"
                 strokeWidth={1.5}
                 aria-hidden
               />
@@ -138,7 +138,7 @@ export function ServicesDetailBento() {
         </div>
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 md:items-stretch">
-          <article className="flex h-full min-h-[260px] flex-col rounded-2xl border border-border bg-surface p-8 shadow-sm">
+          <article className="flex h-full min-h-[260px] flex-col glass-card backdrop-blur-xl p-8 shadow-sm">
             <IconTile>
               <MessageCircle className="size-6" strokeWidth={2} aria-hidden />
             </IconTile>
@@ -156,7 +156,7 @@ export function ServicesDetailBento() {
             </Link>
           </article>
 
-          <article className="flex h-full min-h-[260px] flex-col rounded-2xl border border-border bg-surface p-8 shadow-sm">
+          <article className="flex h-full min-h-[260px] flex-col glass-card backdrop-blur-xl p-8 shadow-sm">
             <h2 className="text-lg font-bold text-foreground">App Development</h2>
             <p className="mt-3 text-sm leading-relaxed text-muted">
               Custom iOS and Android solutions that put your business directly into
@@ -174,7 +174,7 @@ export function ServicesDetailBento() {
             </ul>
           </article>
 
-          <article className="flex h-full min-h-[260px] flex-col rounded-2xl border border-border bg-surface p-8 shadow-sm">
+          <article className="flex h-full min-h-[260px] flex-col glass-card backdrop-blur-xl p-8 shadow-sm">
             <IconTile>
               <Share2 className="size-6" strokeWidth={2} aria-hidden />
             </IconTile>
@@ -185,7 +185,7 @@ export function ServicesDetailBento() {
             </p>
           </article>
 
-          <article className="flex h-full min-h-[260px] flex-col rounded-2xl border border-border bg-surface p-8 shadow-sm">
+          <article className="flex h-full min-h-[260px] flex-col glass-card backdrop-blur-xl p-8 shadow-sm">
             <IconTile>
               <Play className="size-6 fill-current" strokeWidth={0} aria-hidden />
             </IconTile>
@@ -199,7 +199,7 @@ export function ServicesDetailBento() {
           </article>
         </div>
 
-        <article className="flex flex-col gap-6 rounded-2xl border border-border bg-surface p-8 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:gap-10 sm:p-10">
+        <article className="flex flex-col gap-6 glass-card backdrop-blur-xl p-8 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:gap-10 sm:p-10">
           <div className="flex size-14 shrink-0 items-center justify-center rounded-full bg-coral text-white">
             <Mail className="size-7" strokeWidth={1.75} aria-hidden />
           </div>
@@ -220,10 +220,10 @@ export function ServicesDetailBento() {
           </Link>
         </article>
 
-        <article className="overflow-hidden rounded-2xl border border-border bg-primary p-8 text-white shadow-lg shadow-primary/20 sm:p-10">
+        <article className="glass-card backdrop-blur-xl overflow-hidden p-8 text-foreground sm:p-10">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-xl">
-              <div className="flex items-center gap-2 text-white/85">
+              <div className="flex items-center gap-2 text-muted">
                 <Code2 className="size-5 shrink-0" aria-hidden />
                 <span className="text-xs font-semibold uppercase tracking-wider">
                   Content &amp; growth
@@ -232,23 +232,23 @@ export function ServicesDetailBento() {
               <h2 className="mt-3 text-xl font-bold sm:text-2xl">
                 Content &amp; Social Scaling
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-white/85 sm:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
                 YouTube channel setup, content strategy, and social media management
                 that drives engagement and brand loyalty.
               </p>
             </div>
             <div className="flex gap-3 lg:shrink-0">
               <span
-                className="flex size-11 items-center justify-center rounded-full border border-white/30 bg-white/10 backdrop-blur transition hover:bg-white/20"
+                className="glass-chip size-11 justify-center p-0"
                 aria-hidden
               >
-                <Play className="size-5 fill-current text-white" />
+                <Play className="size-5 fill-current text-[#171717]" />
               </span>
               <span
-                className="flex size-11 items-center justify-center rounded-full border border-white/30 bg-white/10 backdrop-blur transition hover:bg-white/20"
+                className="glass-chip size-11 justify-center p-0"
                 aria-hidden
               >
-                <Share2 className="size-5 text-white" />
+                <Share2 className="size-5 text-[#171717]" />
               </span>
             </div>
           </div>

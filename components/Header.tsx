@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, Search, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -10,8 +10,6 @@ import {
   CONTACT_PHONE_TEL,
   CONTACT_WHATSAPP_URL,
 } from "@/lib/contact";
-import { BrandLockup } from "@/components/BrandLockup";
-import { SearchOverlay } from "@/components/SearchOverlay";
 
 const links = [
   { href: "/", label: "Home" },
@@ -30,13 +28,11 @@ function navLinkActive(pathname: string, href: string) {
 export function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const sentinelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setMenuOpen(false);
-    setSearchOpen(false);
   }, [pathname]);
 
   useEffect(() => {
@@ -62,7 +58,7 @@ export function Header() {
   }, []);
 
   useEffect(() => {
-    if (!menuOpen && !searchOpen) return;
+    if (!menuOpen) return;
 
     const html = document.documentElement;
     const { body } = document;
@@ -84,10 +80,7 @@ export function Header() {
     body.style.width = "100%";
 
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setMenuOpen(false);
-        setSearchOpen(false);
-      }
+      if (e.key === "Escape") setMenuOpen(false);
     };
     document.addEventListener("keydown", onKey);
 
@@ -102,7 +95,7 @@ export function Header() {
       document.removeEventListener("keydown", onKey);
       window.scrollTo(0, scrollY);
     };
-  }, [menuOpen, searchOpen]);
+  }, [menuOpen]);
 
   const floating = scrolled && !menuOpen;
 
@@ -115,79 +108,76 @@ export function Header() {
       />
       <header
         data-scrolled={floating ? "true" : "false"}
-        className={`fixed inset-x-0 z-50 transition-all duration-500 ${
+        className={`fixed inset-x-0 z-50 px-3 sm:px-5 ${
           menuOpen
-            ? "top-0 border-b border-white/10 bg-[#0c060a]/90 pt-[env(safe-area-inset-top)] backdrop-blur-md"
-            : floating
-              ? "top-3 px-3 sm:top-4 sm:px-5"
-              : "top-0 pt-[env(safe-area-inset-top)]"
+            ? "top-0 bg-[#f2f1ef] pt-[max(0.75rem,env(safe-area-inset-top))]"
+            : "top-2.5 pt-[env(safe-area-inset-top)] sm:top-3"
         }`}
       >
-        <div
-          className={`mx-auto flex items-center transition-all duration-500 ${
-            floating
-              ? "h-14 max-w-6xl gap-2 rounded-full border border-white/[0.08] bg-[#12080e]/88 px-2.5 shadow-[0_18px_50px_-28px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:h-16 sm:gap-4 sm:px-4"
-              : "site-wrap h-16 gap-5 lg:h-[4.75rem]"
-          }`}
-          style={{ minHeight: floating ? "3.5rem" : "4rem" }}
-        >
+        <div className="mx-auto flex h-12 max-w-5xl items-center gap-3 rounded-full border border-black/[0.06] bg-white px-2.5 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.18)] sm:h-14 sm:px-3">
           <Link
             href="/"
-            className="min-w-0"
             prefetch
             aria-label="Shikohabad Creative Co."
+            className="flex min-w-0 items-center gap-2 sm:gap-2.5"
           >
-            <BrandLockup compact={floating} />
+            <span
+              aria-hidden
+              className="shrink-0 text-[1.55rem] leading-none tracking-[-0.06em] text-[#171717] sm:text-[1.85rem]"
+              style={{ fontFamily: "var(--font-mark), serif", fontStyle: "italic" }}
+            >
+              SC
+            </span>
+            <span className="w-px shrink-0 self-stretch bg-[#171717]/80 my-1.5" aria-hidden />
+            <span className="min-w-0">
+              <span className="block truncate text-[0.78rem] font-medium leading-none tracking-[-0.02em] text-[#171717] sm:text-[0.95rem]">
+                Shikohabad Creative Co.
+              </span>
+              <span className="mt-1 block h-px bg-[#171717]" aria-hidden />
+              <span className="mt-1 flex items-center gap-1 text-[0.4rem] font-medium uppercase leading-none tracking-[0.12em] text-[#171717] sm:text-[0.46rem]">
+                <span>Digital</span>
+                <span aria-hidden>|</span>
+                <span>Events</span>
+                <span aria-hidden>|</span>
+                <span>Growth Agency</span>
+              </span>
+            </span>
           </Link>
 
-          <nav
-            className={`hidden flex-1 items-center justify-center lg:flex ${
-              floating ? "gap-6" : "gap-9"
-            }`}
-            aria-label="Main"
-          >
-            {links.map(({ href, label }) => {
-              const active = navLinkActive(pathname, href);
-              return (
-                <Link
-                  key={href}
-                  href={href}
-                  prefetch
-                  className={`nav-underline font-medium tracking-[-0.01em] transition ${
-                    floating ? "text-[0.84rem]" : "text-[0.92rem]"
-                  } ${
-                    active ? "text-white" : "text-white/60 hover:text-white"
-                  }`}
-                  data-active={active ? "true" : "false"}
-                >
-                  {label}
-                </Link>
-              );
-            })}
+          <nav className="hidden flex-1 justify-center lg:flex" aria-label="Main">
+            <div className="flex items-center gap-0.5 rounded-full bg-[#e6e4e1] p-1">
+              {links.map(({ href, label }) => {
+                const active = navLinkActive(pathname, href);
+                return (
+                  <Link
+                    key={href}
+                    href={href}
+                    prefetch
+                    className={`rounded-full px-3 py-1.5 text-[0.92rem] font-medium tracking-[-0.015em] transition ${
+                      active
+                        ? "bg-[#171717] text-white"
+                        : "text-[#1a1a1a] hover:bg-white/80"
+                    }`}
+                    data-active={active ? "true" : "false"}
+                  >
+                    {label}
+                  </Link>
+                );
+              })}
+            </div>
           </nav>
 
-          <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
-            <button
-              type="button"
-              className="flex size-10 items-center justify-center text-white/55 transition hover:text-white"
-              aria-label="Search"
-              onClick={() => {
-                setMenuOpen(false);
-                setSearchOpen(true);
-              }}
-            >
-              <Search className="size-[1.1rem]" strokeWidth={1.5} aria-hidden />
-            </button>
+          <div className="ml-auto flex shrink-0 items-center">
             <Link
               href="/contact"
               prefetch
-              className="btn-shine relative hidden min-h-10 items-center gap-1.5 overflow-hidden rounded-full bg-coral px-4 text-[0.84rem] font-semibold text-white transition duration-300 hover:bg-accent-dim hover:shadow-[0_10px_28px_-12px_rgba(255,61,110,0.85)] lg:inline-flex"
+              className="hidden h-9 items-center gap-1 rounded-full bg-[#171717] px-4 text-[0.92rem] font-medium tracking-[-0.015em] text-white transition duration-300 hover:bg-black lg:inline-flex"
             >
-              Get started →
+              Let's Talk →
             </Link>
             <button
               type="button"
-              className="flex size-10 items-center justify-center text-white lg:hidden"
+              className="flex size-11 items-center justify-center text-[#171717] lg:hidden"
               aria-expanded={menuOpen}
               aria-controls="mobile-nav"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -208,40 +198,40 @@ export function Header() {
       {menuOpen ? (
         <div
           id="mobile-nav"
-          className="mobile-menu fixed inset-x-0 bottom-0 z-[55] overflow-y-auto bg-navy text-white lg:hidden"
+          className="mobile-menu fixed inset-x-0 bottom-0 z-[55] overflow-y-auto bg-[#f2f1ef] text-[#171717] lg:hidden"
           style={{ top: "var(--site-header-height)" }}
           role="dialog"
           aria-modal="true"
         >
-          <nav className="site-wrap flex flex-col py-8" aria-label="Mobile">
+          <nav className="site-wrap flex flex-col py-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]" aria-label="Mobile">
             {links.map(({ href, label }, index) => (
               <Link
                 key={href}
                 href={href}
                 prefetch
-                className="flex items-baseline justify-between border-b border-white/15 py-4"
+                className="flex min-h-14 items-center justify-between border-b border-black/10 py-3"
                 onClick={() => setMenuOpen(false)}
               >
                 <span className="font-display text-[2rem] tracking-tight">
                   {label}
                 </span>
-                <span className="text-[0.75rem] text-white/40">
+                <span className="text-[0.75rem] text-[#6b6b6b]">
                   0{index + 1}
                 </span>
               </Link>
             ))}
-            <div className="mt-10 space-y-2 text-sm text-white/70">
-              <a href={`tel:${CONTACT_PHONE_TEL}`} className="block hover:text-white">
+            <div className="mt-10 space-y-2 text-sm text-[#3f3f3f]">
+              <a href={`tel:${CONTACT_PHONE_TEL}`} className="block hover:text-[#171717]">
                 {CONTACT_PHONE_DISPLAY}
               </a>
-              <a href={`mailto:${CONTACT_EMAIL}`} className="block break-all hover:text-white">
+              <a href={`mailto:${CONTACT_EMAIL}`} className="block break-all hover:text-[#171717]">
                 {CONTACT_EMAIL}
               </a>
               <a
                 href={CONTACT_WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex min-h-11 items-center rounded-full bg-coral px-5 text-[0.9rem] font-semibold text-white"
+                className="mt-6 inline-flex min-h-11 items-center rounded-full bg-[#171717] px-5 text-[0.9rem] font-semibold text-white"
               >
                 WhatsApp
               </a>
@@ -249,7 +239,6 @@ export function Header() {
           </nav>
         </div>
       ) : null}
-      <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
     </>
   );
 }

@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Noto_Sans_Devanagari, Plus_Jakarta_Sans } from "next/font/google";
+import { Bodoni_Moda, Inter, Noto_Sans_Devanagari } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import "./globals.css";
 
-const display = Plus_Jakarta_Sans({
+const display = Inter({
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
@@ -13,12 +13,20 @@ const display = Plus_Jakarta_Sans({
   adjustFontFallback: true,
 });
 
-const body = Manrope({
+const body = Inter({
   subsets: ["latin"],
   variable: "--font-body",
   display: "swap",
   weight: ["400", "500", "600", "700"],
   adjustFontFallback: true,
+});
+
+const mark = Bodoni_Moda({
+  subsets: ["latin"],
+  variable: "--font-mark",
+  weight: "600",
+  style: "italic",
+  display: "swap",
 });
 
 const hindi = Noto_Sans_Devanagari({
@@ -33,7 +41,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0c060a",
+  themeColor: "#f2f1ef",
   interactiveWidget: "resizes-content",
 };
 
@@ -83,8 +91,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${hindi.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable} ${hindi.variable} ${mark.variable}`}>
       <body className="min-h-dvh bg-background font-sans text-foreground antialiased">
+        <style>{`.glass-card{backdrop-filter:blur(22px) saturate(1.35);-webkit-backdrop-filter:blur(22px) saturate(1.35)}`}</style>
         <div className="theme-glow" aria-hidden />
         <div className="relative z-[1]">
           <ScrollProgress />

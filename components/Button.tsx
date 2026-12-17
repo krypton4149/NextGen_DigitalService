@@ -4,17 +4,17 @@ import type { ComponentProps } from "react";
 type Variant = "primary" | "secondary" | "ghost" | "outline";
 
 const base =
-  "btn-shine group relative inline-flex min-h-12 items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3 text-[0.84rem] font-semibold tracking-[-0.01em] transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
+  "btn-shine group relative inline-flex min-h-12 items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3 text-[0.95rem] font-medium tracking-[-0.015em] transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-coral text-white hover:bg-accent-dim hover:shadow-[0_14px_36px_-12px_rgba(255,61,110,0.8)] focus-visible:outline-coral",
+    "bg-[#171717] text-white hover:bg-black focus-visible:outline-[#171717]",
   secondary:
-    "border border-white/20 bg-white/[0.03] text-white hover:border-white/50 hover:bg-white/8 focus-visible:outline-white",
+    "border border-black/15 bg-white text-[#171717] hover:border-black/40 hover:bg-[#f7f6f4] focus-visible:outline-[#171717]",
   outline:
-    "border border-white/20 bg-transparent text-foreground hover:border-coral hover:text-coral focus-visible:outline-coral",
+    "border border-black/15 bg-transparent text-foreground hover:border-black hover:bg-white focus-visible:outline-[#171717]",
   ghost:
-    "bg-transparent px-0 text-foreground hover:text-coral focus-visible:outline-coral",
+    "bg-transparent px-0 text-foreground hover:text-black focus-visible:outline-[#171717]",
 };
 
 type ButtonProps = {

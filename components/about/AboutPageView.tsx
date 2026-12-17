@@ -73,7 +73,7 @@ export function AboutPageView() {
   return (
     <div>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-navy text-white">
+      <section className="relative overflow-hidden bg-background text-foreground">
         <div className="pointer-events-none absolute inset-0" aria-hidden>
           <div className="agency-orb agency-orb-a absolute -left-16 top-0 size-[22rem] opacity-80 sm:size-[28rem]" />
           <div className="agency-orb agency-orb-b absolute -right-20 bottom-0 size-[20rem] opacity-70 sm:size-[26rem]" />
@@ -87,7 +87,7 @@ export function AboutPageView() {
               A creative house for
               <span className="text-coral"> brands that move.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-[1.05rem] leading-[1.7] text-white/68">
+            <p className="mt-6 max-w-xl text-[1.05rem] leading-[1.7] text-muted">
               Marketing agency. Advertising studio. Event management company —
               one team in Shikohabad for brands that need to look sharp and show
               up live.
@@ -101,13 +101,13 @@ export function AboutPageView() {
           </div>
 
           <div className="lg:col-span-4">
-            <ul className="space-y-3 border-l border-white/15 pl-5">
+            <ul className="space-y-3 border-l border-black/10 pl-5">
               {pillars.map((pillar) => (
                 <li key={pillar.title}>
-                  <p className="font-display text-2xl tracking-tight text-white">
+                  <p className="font-display text-2xl tracking-tight text-foreground">
                     {pillar.title}
                   </p>
-                  <p className="mt-1 text-sm leading-relaxed text-white/55">
+                  <p className="mt-1 text-sm leading-relaxed text-muted">
                     {pillar.body}
                   </p>
                 </li>
@@ -199,7 +199,7 @@ export function AboutPageView() {
       </section>
 
       {/* Story */}
-      <section className="relative overflow-hidden bg-soft-navy text-white">
+      <section className="relative overflow-hidden bg-white text-foreground">
         <div className="pointer-events-none absolute inset-0" aria-hidden>
           <div className="agency-orb agency-orb-a absolute right-0 top-1/2 size-[18rem] -translate-y-1/2 opacity-40 sm:size-[24rem]" />
         </div>
@@ -215,7 +215,7 @@ export function AboutPageView() {
             </Reveal>
             <Reveal
               delayMs={60}
-              className="space-y-4 text-[0.98rem] leading-[1.75] text-white/70 lg:col-span-7"
+              className="space-y-4 text-[0.98rem] leading-[1.75] text-muted lg:col-span-7"
             >
               <p>
                 Shikohabad Creative Co. started with a clear belief: local brands
@@ -236,11 +236,11 @@ export function AboutPageView() {
           <ul className="mt-14 grid gap-3 sm:grid-cols-3">
             {facts.map((item, i) => (
               <Reveal key={item.label} as="li" delayMs={i * 50}>
-                <div className="border border-white/12 bg-white/5 px-5 py-6 backdrop-blur-sm">
+                <div className="glass-card backdrop-blur-xl px-5 py-6">
                   <p className="text-[0.62rem] uppercase tracking-[0.2em] text-coral">
                     {item.label}
                   </p>
-                  <p className="mt-2 font-display text-xl tracking-tight text-white">
+                  <p className="mt-2 font-display text-xl tracking-tight text-foreground">
                     {item.value}
                   </p>
                 </div>
@@ -262,7 +262,7 @@ export function AboutPageView() {
           <ul className="mt-12 grid gap-4 sm:grid-cols-2">
             {values.map((value, index) => (
               <Reveal key={value.title} as="li" delayMs={index * 50}>
-                <article className="group h-full border border-border bg-surface p-7 transition duration-300 hover:border-coral/45 hover:bg-surface-elevated sm:p-8">
+                <article className="glass-card backdrop-blur-xl group h-full p-7 sm:p-8">
                   <p className="font-display text-4xl tracking-tight text-coral/80 transition group-hover:text-coral">
                     0{index + 1}
                   </p>
@@ -280,7 +280,7 @@ export function AboutPageView() {
       </section>
 
       {/* Practice */}
-      <section className="bg-navy text-white">
+      <section className="bg-background text-foreground">
         <div className="site-wrap py-16 sm:py-20">
           <Reveal>
             <SectionLabel className="text-coral">Practice</SectionLabel>
@@ -293,14 +293,14 @@ export function AboutPageView() {
           <ul className="mt-10">
             {CORE_SERVICES.map((service, index) => (
               <Reveal key={service.num} as="li" delayMs={index * 40}>
-                <div className="grid gap-3 border-t border-white/12 py-7 last:border-b sm:grid-cols-12 sm:items-baseline sm:gap-6">
+                <div className="grid gap-3 border-t border-black/10 py-7 last:border-b sm:grid-cols-12 sm:items-baseline sm:gap-6">
                   <span className="text-[0.7rem] font-semibold tracking-[0.18em] text-coral sm:col-span-1">
                     {service.num}
                   </span>
                   <p className="font-display text-xl tracking-tight sm:col-span-4 sm:text-2xl">
                     {service.title}
                   </p>
-                  <p className="text-sm leading-relaxed text-white/60 sm:col-span-7">
+                  <p className="text-sm leading-relaxed text-muted sm:col-span-7">
                     {service.description}
                   </p>
                 </div>
@@ -428,13 +428,13 @@ export function AboutPageView() {
             <div className="mt-9 flex flex-wrap gap-3">
               <Link
                 href="/contact"
-                className="inline-flex min-h-12 items-center bg-navy px-6 text-[0.78rem] font-semibold uppercase tracking-[0.06em] text-white transition hover:bg-soft-navy"
+                className="inline-flex min-h-12 items-center rounded-full bg-white px-6 text-[0.78rem] font-semibold uppercase tracking-[0.06em] text-[#171717] transition hover:bg-[#f2f1ef]"
               >
                 Start a brief →
               </Link>
               <Link
                 href="/work"
-                className="inline-flex min-h-12 items-center border border-white/40 px-6 text-[0.78rem] font-semibold uppercase tracking-[0.06em] text-white transition hover:border-white hover:bg-white/10"
+                className="inline-flex min-h-12 items-center rounded-full border border-white/40 px-6 text-[0.78rem] font-semibold uppercase tracking-[0.06em] text-white transition hover:border-white hover:bg-white/10"
               >
                 See the work
               </Link>

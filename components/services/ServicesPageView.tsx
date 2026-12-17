@@ -49,7 +49,7 @@ export function ServicesPageView() {
         <div className="site-wrap grid gap-4 sm:grid-cols-3">
           {groups.map((group, i) => (
             <Reveal key={group.label} delayMs={i * 70}>
-              <div className="border-l-2 border-coral bg-surface-elevated px-5 py-5">
+              <div className="glass-card backdrop-blur-xl px-5 py-5">
                 <p className="eyebrow">{group.label}</p>
                 <p className="mt-2 font-display text-xl tracking-tight text-foreground">
                   {group.hint}
@@ -73,12 +73,16 @@ export function ServicesPageView() {
               <Reveal key={service.num} as="li" delayMs={Math.min(index * 40, 200)}>
                 <Link
                   href="/contact"
-                  className="hover-lift group flex h-full flex-col border border-border bg-surface-elevated p-7 sm:p-8"
+                  className="glass-card backdrop-blur-xl group flex h-full flex-col p-6 sm:p-7"
                 >
-                  <span className="eyebrow">{service.num}</span>
-                  <h2 className="display-title mt-5 text-[clamp(1.45rem,2.4vw,1.85rem)] text-foreground transition group-hover:text-coral">
-                    {service.title}
-                  </h2>
+                  <div className="flex items-start justify-between gap-4">
+                    <h2 className="text-[1.25rem] font-semibold tracking-[-0.03em] text-foreground sm:text-[1.4rem]">
+                      {service.title}
+                    </h2>
+                    <span className="shrink-0 pt-1 text-[0.95rem] font-medium text-[#9a9a9a]">
+                      {service.num}
+                    </span>
+                  </div>
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">
                     {service.summary}
                   </p>

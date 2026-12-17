@@ -63,7 +63,7 @@ export function EdgePhilosophySection() {
           </div>
         </div>
         <div className="min-w-0">
-          <div className="rounded-3xl border border-border bg-background p-8 shadow-sm sm:p-10 lg:p-11">
+          <div className="glass-card backdrop-blur-xl p-8 sm:p-10 lg:p-11">
             <div className="flex items-start gap-4">
               <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-coral text-white shadow-md shadow-coral/30">
                 <User className="size-7" strokeWidth={2} aria-hidden />

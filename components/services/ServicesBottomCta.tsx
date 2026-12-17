@@ -4,7 +4,7 @@ export function ServicesBottomCta() {
   return (
     <section className="border-t border-border bg-surface py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-4xl rounded-3xl border border-border border-t-[3px] border-t-coral bg-surface-elevated px-8 py-12 text-center sm:px-12 sm:py-16">
+        <div className="glass-card backdrop-blur-xl mx-auto max-w-4xl px-8 py-12 text-center sm:px-12 sm:py-16">
           <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
             Ready to scale your business?
           </h2>

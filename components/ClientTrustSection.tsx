@@ -23,7 +23,7 @@ export function ClientTrustSection() {
 
   return (
     <section className="border-b border-border bg-surface">
-      <div className="site-wrap py-20 lg:py-24">
+      <div className="site-wrap py-14 lg:py-16">
         <Reveal>
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -40,7 +40,7 @@ export function ClientTrustSection() {
           </div>
         </Reveal>
 
-        <ul className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+        <ul className="mt-10 grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 md:mt-12 md:grid-cols-4 md:gap-4">
           {featured.map((client, index) => {
             const mark = projectLogo(client);
             const framed = isLogoMark(mark);
@@ -53,7 +53,7 @@ export function ClientTrustSection() {
               >
                 <Link
                   href={`/work/${client.slug}`}
-                  className="hover-lift group flex h-full flex-col items-center border border-border bg-surface-elevated px-4 py-10 text-center sm:px-5 sm:py-12"
+                  className="glass-card backdrop-blur-xl group flex h-full flex-col items-center px-4 py-10 text-center sm:px-5 sm:py-12"
                 >
                   <span
                     className={`relative flex size-[5.5rem] items-center justify-center overflow-hidden rounded-full ring-2 ring-coral/25 transition duration-500 group-hover:ring-coral/60 sm:size-[6.25rem] ${logoShell(mark)}`}

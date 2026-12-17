@@ -69,16 +69,21 @@ export function BrandLockup({ compact = false, large = false }: BrandLockupProps
   return (
     <span className="inline-flex max-w-full items-center gap-2 sm:gap-2.5">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/images/Logo1.png"
-        alt=""
-        width={1562}
-        height={1007}
-        className="w-auto shrink-0"
-        style={{ height: mark }}
-      />
       <span
-        className={`w-px shrink-0 self-stretch bg-white/80 ${
+        className="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#171717] px-1.5"
+        style={{ height: mark }}
+      >
+        <img
+          src="/images/Logo1.png"
+          alt=""
+          width={1562}
+          height={1007}
+          className="w-auto"
+          style={{ height: "78%" }}
+        />
+      </span>
+      <span
+        className={`w-px shrink-0 self-stretch bg-black/15 ${
           large ? "my-1" : "my-0.5"
         }`}
         aria-hidden
@@ -86,7 +91,7 @@ export function BrandLockup({ compact = false, large = false }: BrandLockupProps
       <span className="inline-grid justify-items-stretch leading-[0.92]">
         <span
           ref={topRef}
-          className={`whitespace-nowrap font-display font-extrabold tracking-[-0.03em] text-white ${name}`}
+          className={`whitespace-nowrap font-display font-extrabold tracking-[-0.03em] text-[#171717] ${name}`}
           style={{ letterSpacing: spacing.top }}
         >
           SHIKOHABAD
@@ -96,18 +101,18 @@ export function BrandLockup({ compact = false, large = false }: BrandLockupProps
           className={`whitespace-nowrap font-display font-extrabold tracking-[-0.03em] ${name}`}
           style={{ letterSpacing: spacing.second }}
         >
-          <span className="text-[#fb290e]">CREATIVE</span>
-          <span className="text-white"> CO.</span>
+          <span className="text-[#171717]">CREATIVE</span>
+          <span className="text-[#171717]"> CO.</span>
         </span>
-        <span className="mt-[0.28em] h-px bg-white" aria-hidden />
+        <span className="mt-[0.28em] h-px bg-black/70" aria-hidden />
         <span
           ref={tagRef}
-          className={`mt-[0.28em] flex min-w-max items-center justify-between gap-1 whitespace-nowrap font-semibold uppercase text-white/90 ${tag}`}
+          className={`mt-[0.28em] flex min-w-max items-center justify-between gap-1 whitespace-nowrap font-semibold uppercase text-[#6b6b6b] ${tag}`}
         >
           <span className="shrink-0">Digital</span>
-          <span className="shrink-0 text-[#fb290e]">|</span>
+          <span className="shrink-0 text-[#171717]">|</span>
           <span className="shrink-0">Events</span>
-          <span className="shrink-0 text-[#fb290e]">|</span>
+          <span className="shrink-0 text-[#171717]">|</span>
           <span className="shrink-0">Growth Agency</span>
         </span>
       </span>

@@ -12,7 +12,7 @@ const steps = [
 export function ProcessSection() {
   return (
     <section className="border-b border-border bg-surface">
-      <div className="site-wrap py-20 lg:py-24">
+      <div className="site-wrap py-14 lg:py-16">
         <Reveal>
           <SectionLabel>Method</SectionLabel>
           <h2 className="display-title mt-5 max-w-xl text-[clamp(2.2rem,4.5vw,3.6rem)] text-foreground">

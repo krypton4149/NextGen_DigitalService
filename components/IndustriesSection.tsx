@@ -30,7 +30,7 @@ export function IndustriesSection() {
         <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
           {INDUSTRIES.map((name, index) => (
             <Reveal key={name} as="li" delayMs={Math.min(index * 40, 200)}>
-              <article className="rounded-[1.2rem] border border-border bg-surface px-4 py-5 text-center transition duration-300 hover:-translate-y-0.5 hover:border-coral/40 hover:bg-surface-elevated">
+              <article className="glass-card backdrop-blur-xl px-4 py-5 text-center">
                 <p className="font-display text-sm font-bold text-foreground">{name}</p>
               </article>
             </Reveal>

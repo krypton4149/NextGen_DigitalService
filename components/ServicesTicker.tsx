@@ -19,7 +19,7 @@ function TickerRow({ reverse = false }: { reverse?: boolean }) {
         {[0, 1].map((copy) => (
           <p
             key={copy}
-            className="flex items-center gap-7 px-4 text-[0.92rem] font-medium text-white/75 sm:gap-9"
+            className="flex items-center gap-7 px-4 text-[0.92rem] font-medium text-[#3f3f3f] sm:gap-9"
             aria-hidden={copy === 1}
           >
             {ITEMS.map((item) => (
@@ -43,7 +43,7 @@ function TickerRow({ reverse = false }: { reverse?: boolean }) {
 export function ServicesTicker() {
   return (
     <section
-      className="ticker-strips border-y border-white/10 bg-black/25"
+      className="ticker-strips border-y border-black/10 bg-white"
       aria-label="What we do"
     >
       <p className="sr-only">{ITEMS.join(", ")}</p>

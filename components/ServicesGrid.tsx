@@ -8,12 +8,12 @@ export function ServicesGrid() {
   return (
     <section
       id="services"
-      className="scroll-mt-24 relative overflow-hidden bg-navy text-white"
+      className="scroll-mt-24 relative overflow-hidden bg-background text-[#171717]"
     >
       <div className="pointer-events-none absolute inset-0" aria-hidden>
         <div className="agency-orb agency-orb-a absolute right-0 top-10 size-[20rem] opacity-35" />
       </div>
-      <div className="site-wrap relative py-20 lg:py-24">
+      <div className="site-wrap relative py-14 lg:py-16">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <SectionLabel className="text-coral">Capabilities</SectionLabel>
@@ -28,25 +28,33 @@ export function ServicesGrid() {
           </Button>
         </div>
 
-        <ul className="mt-14">
+        <ul className="mt-12 flex flex-col gap-4">
           {CORE_SERVICES.map((service, index) => (
-            <Reveal key={service.num} as="li" delayMs={Math.min(index * 70, 220)} variant="clip">
+            <Reveal key={service.num} as="li" delayMs={Math.min(index * 70, 220)}>
               <Link
-                href="/services"
-                className="group grid gap-3 border-t border-white/12 py-8 transition last:border-b sm:grid-cols-12 sm:items-baseline sm:gap-8 sm:py-10"
+                href={service.href}
+                className="glass-card backdrop-blur-xl group block px-5 py-5 transition duration-300 hover:-translate-y-0.5 sm:px-8 sm:py-7"
               >
-                <span className="text-[0.7rem] font-semibold tracking-[0.18em] text-coral sm:col-span-1">
-                  {service.num}
-                </span>
-                <h3 className="display-title text-[clamp(1.6rem,2.5vw,2.2rem)] text-white transition group-hover:text-coral sm:col-span-4">
-                  {service.title}
-                </h3>
-                <p className="text-[0.95rem] leading-[1.7] text-white/60 sm:col-span-6">
+                <div className="flex items-start justify-between gap-6">
+                  <h3 className="text-[1.2rem] font-semibold tracking-[-0.03em] text-[#171717] sm:text-[1.55rem]">
+                    {service.title}
+                  </h3>
+                  <span className="shrink-0 pt-1 text-[0.95rem] font-medium text-[#9a9a9a]">
+                    {service.num}
+                  </span>
+                </div>
+                <p className="mt-3 max-w-2xl text-[0.95rem] leading-relaxed text-[#6b6b6b]">
                   {service.description}
                 </p>
-                <span className="hidden text-right text-white/40 transition group-hover:translate-x-1 group-hover:text-coral sm:col-span-1 sm:block">
-                  →
-                </span>
+                <ul className="mt-5 flex flex-wrap gap-2.5">
+                  {service.tags.map((tag) => (
+                    <li key={tag} className="glass-chip">
+                      {tag.includes("/")
+                        ? tag
+                        : tag.charAt(0) + tag.slice(1).toLowerCase()}
+                    </li>
+                  ))}
+                </ul>
               </Link>
             </Reveal>
           ))}

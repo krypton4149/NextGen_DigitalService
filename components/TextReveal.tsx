@@ -47,12 +47,14 @@ export function TextReveal({
       style={{ ["--reveal-delay" as string]: `${delayMs}ms` }}
     >
       {words.map((word, i) => (
-        <span key={`${word}-${i}`} className="text-reveal-word-wrap">
-          <span
-            className="text-reveal-word"
-            style={{ transitionDelay: `calc(var(--reveal-delay) + ${i * staggerMs}ms)` }}
-          >
-            {word}
+        <span key={`${word}-${i}`}>
+          <span className="text-reveal-word-wrap">
+            <span
+              className="text-reveal-word"
+              style={{ transitionDelay: `calc(var(--reveal-delay) + ${i * staggerMs}ms)` }}
+            >
+              {word}
+            </span>
           </span>
           {i < words.length - 1 ? " " : null}
         </span>

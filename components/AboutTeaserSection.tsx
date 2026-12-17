@@ -7,12 +7,12 @@ export function AboutTeaserSection() {
   return (
     <section
       id="about"
-      className="scroll-mt-24 relative overflow-hidden bg-soft-navy text-white"
+      className="scroll-mt-24 relative overflow-hidden bg-white text-[#171717]"
     >
       <div className="pointer-events-none absolute inset-0" aria-hidden>
         <div className="agency-orb agency-orb-a absolute -right-10 bottom-0 size-[22rem] opacity-40" />
       </div>
-      <div className="site-wrap relative grid items-center gap-14 py-20 lg:grid-cols-12 lg:gap-16 lg:py-24">
+      <div className="site-wrap relative grid items-center gap-10 py-14 lg:grid-cols-12 lg:gap-12 lg:py-16">
         <Reveal className="lg:col-span-6">
           <SectionLabel className="text-coral">Studio</SectionLabel>
           <h2 className="display-title mt-5 text-[clamp(2.2rem,4.5vw,3.6rem)]">
@@ -20,7 +20,7 @@ export function AboutTeaserSection() {
             <br />
             <span className="text-coral">Full creative reach.</span>
           </h2>
-          <p className="mt-7 max-w-md text-[1.05rem] leading-[1.75] text-white/65">
+          <p className="mt-7 max-w-md text-[1.05rem] leading-[1.75] text-[#6b6b6b]">
             Based in Shikohabad — a marketing and advertising agency that also
             runs events. One team for restaurants, beauty, retail and growing
             brands that need to look sharp and show up live.
@@ -33,7 +33,7 @@ export function AboutTeaserSection() {
         </Reveal>
 
         <Reveal delayMs={90} className="lg:col-span-6">
-          <div className="relative aspect-[5/4] overflow-hidden border border-white/10 bg-navy/40">
+          <div className="relative aspect-[5/4] overflow-hidden rounded-[1.4rem] border border-black/8 bg-[#f7f6f4]">
             <Image
               src="/images/team.png"
               alt="Shikohabad Creative Co. team"

@@ -66,7 +66,7 @@ export function ContactPageView() {
       <section className="bg-surface py-12 sm:py-16">
         <div className="site-wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-7">
-            <div className="border border-border bg-surface-elevated p-6 sm:p-8 lg:p-10">
+            <div className="glass-card backdrop-blur-xl p-6 sm:p-8 lg:p-10">
               <h2 className="display-title text-2xl text-foreground sm:text-3xl">
                 Send a brief
               </h2>
@@ -168,11 +168,11 @@ export function ContactPageView() {
 
           <div className="flex flex-col gap-6 lg:col-span-5">
             <Reveal delayMs={60}>
-              <div className="bg-navy p-7 text-white sm:p-8">
+              <div className="glass-card backdrop-blur-xl p-7 text-foreground sm:p-8">
                 <h2 className="font-display text-xl tracking-tight">
                   Direct lines
                 </h2>
-                <ul className="mt-6 divide-y divide-white/12 border-y border-white/12">
+                <ul className="mt-6 divide-y divide-black/10 border-y border-black/10">
                   <li className="py-4">
                     <a
                       href={`mailto:${CONTACT_EMAIL}`}
@@ -180,7 +180,7 @@ export function ContactPageView() {
                     >
                       <Mail className="mt-0.5 size-4 text-coral" aria-hidden />
                       <span>
-                        <span className="block text-[0.62rem] uppercase tracking-[0.18em] text-white/45">
+                        <span className="block text-[0.62rem] uppercase tracking-[0.18em] text-muted">
                           Email
                         </span>
                         <span className="mt-1 block break-all text-sm">
@@ -196,7 +196,7 @@ export function ContactPageView() {
                     >
                       <Phone className="mt-0.5 size-4 text-coral" aria-hidden />
                       <span>
-                        <span className="block text-[0.62rem] uppercase tracking-[0.18em] text-white/45">
+                        <span className="block text-[0.62rem] uppercase tracking-[0.18em] text-muted">
                           Phone
                         </span>
                         <span className="mt-1 block text-sm">
@@ -217,7 +217,7 @@ export function ContactPageView() {
                         aria-hidden
                       />
                       <span>
-                        <span className="block text-[0.62rem] uppercase tracking-[0.18em] text-white/45">
+                        <span className="block text-[0.62rem] uppercase tracking-[0.18em] text-muted">
                           WhatsApp
                         </span>
                         <span className="mt-1 block text-sm">Chat with us</span>

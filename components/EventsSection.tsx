@@ -16,7 +16,7 @@ export function EventsSection() {
   return (
     <section
       id="events"
-      className="scroll-mt-24 border-b border-border bg-background py-20 lg:py-24"
+      className="scroll-mt-24 border-b border-border bg-background py-14 lg:py-16"
     >
       <div className="site-wrap">
         <div className="grid items-end gap-8 lg:grid-cols-12">
@@ -43,7 +43,7 @@ export function EventsSection() {
 
         <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-12">
           <Reveal className="group lg:col-span-8">
-            <div className="relative min-h-[18rem] overflow-hidden bg-surface sm:min-h-[26rem]">
+            <div className="relative min-h-[16rem] overflow-hidden bg-surface sm:min-h-[20rem]">
               <div className="absolute inset-0 z-10 bg-gradient-to-t from-navy/40 to-transparent opacity-60" />
               <Image
                 src="/images/work-events.jpg"

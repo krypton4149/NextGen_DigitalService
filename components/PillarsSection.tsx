@@ -35,7 +35,7 @@ export function PillarsSection() {
         className="pointer-events-none absolute -right-20 top-10 size-64 rounded-full bg-coral/10 blur-3xl"
         aria-hidden
       />
-      <div className="site-wrap py-20 lg:py-24">
+      <div className="site-wrap py-14 lg:py-16">
         <Reveal variant="blur">
           <SectionLabel>What we are</SectionLabel>
           <h2 className="display-title mt-5 max-w-2xl text-[clamp(2.2rem,4.5vw,3.6rem)] text-foreground">
@@ -50,7 +50,7 @@ export function PillarsSection() {
           </p>
         </Reveal>
 
-        <ul className="mt-14 grid gap-5 lg:grid-cols-3">
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:mt-14 lg:grid-cols-3">
           {pillars.map((pillar, index) => {
             const Icon = pillar.icon;
             return (

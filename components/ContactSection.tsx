@@ -54,7 +54,7 @@ const socials = [
 
 export function ContactSection() {
   return (
-    <section id="contact" className="scroll-mt-24 bg-background py-20 lg:py-24">
+    <section id="contact" className="scroll-mt-24 bg-background py-14 lg:py-16">
       <div className="color-band mb-0" aria-hidden>
         <span />
         <span />
@@ -118,7 +118,7 @@ export function ContactSection() {
         </Reveal>
 
         <Reveal delayMs={90} className="lg:col-span-7">
-          <div className="border border-border bg-surface-elevated p-6 shadow-[0_24px_60px_-40px_rgba(11,19,43,0.35)] sm:p-8 lg:p-10">
+          <div className="glass-card backdrop-blur-xl p-6 sm:p-8 lg:p-10">
             <EnquiryForm idPrefix="home" submitLabel="Send the brief" />
           </div>
         </Reveal>
