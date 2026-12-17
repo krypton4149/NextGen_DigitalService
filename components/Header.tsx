@@ -108,11 +108,7 @@ export function Header() {
       />
       <header
         data-scrolled={floating ? "true" : "false"}
-        className={`fixed inset-x-0 z-50 px-3 sm:px-5 ${
-          menuOpen
-            ? "top-0 bg-[#f2f1ef] pt-[max(0.75rem,env(safe-area-inset-top))]"
-            : "top-2.5 pt-[env(safe-area-inset-top)] sm:top-3"
-        }`}
+        className="fixed inset-x-0 top-2.5 z-50 px-3 pt-[env(safe-area-inset-top)] sm:top-3 sm:px-5"
       >
         <div className="mx-auto flex h-12 max-w-5xl items-center gap-3 rounded-full border border-black/[0.06] bg-white px-2.5 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.18)] sm:h-14 sm:px-3">
           <Link
@@ -177,7 +173,7 @@ export function Header() {
             </Link>
             <button
               type="button"
-              className="flex size-11 items-center justify-center text-[#171717] lg:hidden"
+              className="flex size-11 items-center justify-center rounded-full bg-[#e6e4e1] text-[#171717] lg:hidden"
               aria-expanded={menuOpen}
               aria-controls="mobile-nav"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -196,47 +192,76 @@ export function Header() {
       <div className="h-[var(--site-header-height)] shrink-0" aria-hidden />
 
       {menuOpen ? (
-        <div
-          id="mobile-nav"
-          className="mobile-menu fixed inset-x-0 bottom-0 z-[55] overflow-y-auto bg-[#f2f1ef] text-[#171717] lg:hidden"
-          style={{ top: "var(--site-header-height)" }}
-          role="dialog"
-          aria-modal="true"
-        >
-          <nav className="site-wrap flex flex-col py-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]" aria-label="Mobile">
-            {links.map(({ href, label }, index) => (
-              <Link
-                key={href}
-                href={href}
-                prefetch
-                className="flex min-h-14 items-center justify-between border-b border-black/10 py-3"
-                onClick={() => setMenuOpen(false)}
-              >
-                <span className="font-display text-[2rem] tracking-tight">
-                  {label}
-                </span>
-                <span className="text-[0.75rem] text-[#6b6b6b]">
-                  0{index + 1}
-                </span>
-              </Link>
-            ))}
-            <div className="mt-10 space-y-2 text-sm text-[#3f3f3f]">
-              <a href={`tel:${CONTACT_PHONE_TEL}`} className="block hover:text-[#171717]">
-                {CONTACT_PHONE_DISPLAY}
-              </a>
-              <a href={`mailto:${CONTACT_EMAIL}`} className="block break-all hover:text-[#171717]">
-                {CONTACT_EMAIL}
-              </a>
+        <div className="lg:hidden">
+          <style>{`#mobile-nav{top:calc(env(safe-area-inset-top) + 4.15rem);max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 5.25rem)}#mobile-nav .mobile-nav-link{font-family:var(--font-display),system-ui,sans-serif;font-weight:500;font-size:1.45rem;letter-spacing:-0.04em;line-height:1.05}#mobile-nav .mobile-nav-link.is-active{font-weight:700;letter-spacing:-0.045em}#mobile-nav .mobile-nav-meta{font-family:var(--font-body),system-ui,sans-serif;font-weight:500;font-size:0.92rem;letter-spacing:-0.02em}#mobile-nav .mobile-nav-mail{font-family:var(--font-body),system-ui,sans-serif;font-weight:500;font-size:0.82rem;letter-spacing:-0.015em}#mobile-nav .mobile-nav-wa{font-family:var(--font-display),system-ui,sans-serif;font-weight:600;font-size:0.92rem;letter-spacing:-0.03em}@media (min-width:640px){#mobile-nav{top:calc(env(safe-area-inset-top) + 4.85rem);max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 6rem)}#mobile-nav .mobile-nav-link{font-size:1.65rem}}`}</style>
+          <button
+            type="button"
+            className="fixed inset-0 z-40 bg-[#171717]/25"
+            aria-label="Close menu"
+            onClick={() => setMenuOpen(false)}
+          />
+          <div
+            id="mobile-nav"
+            className="mobile-menu fixed inset-x-3 z-[55] mx-auto max-w-5xl overflow-y-auto sm:inset-x-5"
+            style={{
+              borderRadius: "1.35rem",
+              background: "rgba(255, 255, 255, 0.94)",
+              border: "1px solid rgba(255, 255, 255, 0.7)",
+              boxShadow:
+                "inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 24px 50px -24px rgba(23, 23, 23, 0.45)",
+              backdropFilter: "blur(22px) saturate(1.35)",
+              WebkitBackdropFilter: "blur(22px) saturate(1.35)",
+            }}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu"
+          >
+            <nav className="flex flex-col px-5 pt-4 pb-2" aria-label="Mobile">
+              {links.map(({ href, label }) => {
+                const active = navLinkActive(pathname, href);
+                return (
+                  <Link
+                    key={href}
+                    href={href}
+                    prefetch
+                    className={`mobile-nav-link flex min-h-11 items-center justify-between ${
+                      active ? "is-active text-[#171717]" : "text-[#5e5e5e]"
+                    }`}
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    {label}
+                    {active ? (
+                      <span className="size-1.5 shrink-0 rounded-full bg-[#171717]" aria-hidden />
+                    ) : null}
+                  </Link>
+                );
+              })}
+            </nav>
+            <div className="mx-2 flex items-center gap-3 border-t border-black/10 px-2 pt-3 pb-3">
+              <div className="min-w-0 flex-1">
+                <a
+                  href={`tel:${CONTACT_PHONE_TEL}`}
+                  className="mobile-nav-meta block text-[#3f3f3f]"
+                >
+                  {CONTACT_PHONE_DISPLAY}
+                </a>
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="mobile-nav-mail mt-0.5 block truncate text-[#6b6b6b]"
+                >
+                  {CONTACT_EMAIL}
+                </a>
+              </div>
               <a
                 href={CONTACT_WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex min-h-11 items-center rounded-full bg-[#171717] px-5 text-[0.9rem] font-semibold text-white"
+                className="mobile-nav-wa inline-flex h-11 shrink-0 items-center rounded-full bg-[#171717] px-4 text-white"
               >
                 WhatsApp
               </a>
             </div>
-          </nav>
+          </div>
         </div>
       ) : null}
     </>
